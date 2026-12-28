@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Flood - FloodSafe</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">FloodSafe</h2>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/report">Report Flood</a></li>
+        </ul>
+    </nav>
+
+    <section class="report-section">
+
+        <h1>Flood Emergency Report</h1>
+
+        <p>Enter the details of the flood situation below.</p>
+
+        <form action="/report" method="POST">
+
+            <label>Full Name</label>
+            <input type="text"
+                   name="name"
+                   placeholder="Enter your name"
+                   required>
+
+            <label>Mobile Number</label>
+            <input type="tel"
+                   name="mobile"
+                   placeholder="Enter mobile number"
+                   pattern="[0-9]{10}"
+                   required>
+
+            <label>Flood Location</label>
+            <input type="text"
+                   name="location"
+                   placeholder="Enter affected area"
+                   required>
+
+            <label>Emergency Type</label>
+
+            <select name="emergency" required>
+
+                <option value="">Select emergency type</option>
+
+                <option value="Water Logging">
+                    Water Logging
+                </option>
+
+                <option value="House Flooding">
+                    House Flooding
+                </option>
+
+                <option value="People Trapped">
+                    People Trapped
+                </option>
+
+                <option value="Road Flooding">
+                    Road Flooding
+                </option>
+
+            </select>
+
+            <label>Describe the Situation</label>
+
+            <textarea name="description"
+                      rows="5"
+                      placeholder="Explain the flood situation..."
+                      required></textarea>
+
+            <button type="submit">
+                Submit Report
+            </button>
+
+        </form>
+
+        {% if message %}
+            <p class="success-message">{{ message }}</p>
+        {% endif %}
+
+    </section>
+
+</body>
+</html>
